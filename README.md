@@ -8,7 +8,8 @@ full-screen WebView.
 - Minimum Android: 6.0 (API 23). Compile / target: API 36 (AGP 8.13.2, Gradle 8.13, Kotlin 2.2.20,
   JDK 17).
 - One launcher activity with `MAIN` + `LEANBACK_LAUNCHER` (and `LAUNCHER`), so the app shows in the
-  Fire TV Apps row and Alexa can open it by name.
+  Fire TV Apps row. Fire TV voice control cannot start a sideloaded app. Open the app from the
+  Apps row or Favorites.
 - URL and long-lived token are stored in private app storage (`SharedPreferences`, `MODE_PRIVATE`,
   `allowBackup=false`). They are not in the code or in git. The token is never written to logcat.
 
@@ -132,13 +133,23 @@ The app connects only to the URL you enter. It does not touch the NAS disks.
 
 ## Voice control (Alexa)
 
-Fire TV voice control can only open an app by name. The app label is **HA Panel**, so Fire TV can
-match:
+Fire TV voice control cannot open a sideloaded app. This app is not in the Amazon Appstore, so when
+you say "Alexa, open HA Panel", Fire TV ignores the installed app and looks for an app with the
+same name in the Amazon Appstore. It then opens that Appstore page. The app label is **HA Panel**.
+No app name makes voice control start a sideloaded app, and no Fire TV setting changes this. No
+custom voice commands or Alexa skills are built into the app.
 
-- "Alexa, open HA Panel"
+Open the app with the remote instead:
 
-No custom voice commands or Alexa skills are built into the app. If Alexa does not find the app on
-your Fire OS version, open it from the Apps row.
+1. Press **Home**.
+2. Go to the **Apps** row (or the **Your Apps** tile) and pick **HA Panel**.
+3. To make it faster: highlight **HA Panel** in the Apps row, press the **Menu** button (three
+   lines) and choose **Move to Favorites** (or **Move to Front**). On some Fire OS versions, hold
+   **OK** and choose **Add to Favorites**. HA Panel then shows in the **Favorites** row on the home
+   screen.
+
+Do not use the blue Alexa button to start this app. On Fire TV, the Alexa button can start only
+apps from the Amazon Appstore.
 
 ## Test checklist
 
@@ -165,8 +176,11 @@ Run this on the Fire TV after the install. The app is a debug build.
    reopen while you hold, and a short Back still works as usual after you release.
 9. **Screen stays on**: leave the app open for 10 minutes without input. The Fire TV screensaver
    does not start.
-10. **Alexa**: say "Alexa, open HA Panel". The app starts, or comes to the front if it is already
-    open.
+10. **Starting the app (not voice)**: press Home, open the Apps row and pick **HA Panel**. The app
+    starts. Add it to Favorites from the Apps row menu, then start it from the Favorites row.
+    Voice control is not a test item: Fire TV cannot start a sideloaded app by voice. If you say
+    "Alexa, open HA Panel", Fire TV opens an Appstore app with that name instead. This is
+    expected and is not an app fault.
 
 ## Known limits
 
